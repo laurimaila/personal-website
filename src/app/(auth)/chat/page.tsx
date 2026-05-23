@@ -203,7 +203,7 @@ const ChatPage = () => {
                         {message.createdAt && (
                           <span className="text-xs">{formatTimestamp(message.createdAt)}</span>
                         )}
-                        {isOwnMessage(message, user) && (
+                        {(isOwnMessage(message, user) || user.isAdmin) && (
                           <button
                             onClick={() => handleDeleteMessage(message.id)}
                             className="text-muted-foreground hover:text-foreground ml-1 opacity-60 hover:opacity-100"

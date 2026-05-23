@@ -2,6 +2,7 @@ interface User {
   id: number;
   username: string;
   nameColor?: string;
+  isAdmin?: boolean;
 }
 
 interface LoginRequest {
