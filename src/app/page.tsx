@@ -1,6 +1,6 @@
 import { BlogPostsPreview } from '@/components/BlogPostPreview';
 import { BlogPostsPagination } from '@/components/BlogPostsPagination';
-import { getPosts } from '@/lib/directus';
+import { getPostPreviews } from '@/lib/directus';
 
 export const revalidate = 120;
 
@@ -9,7 +9,7 @@ const Page = async () => {
   const page = 1;
   const postsPerPage = 4;
 
-  const allPosts = await getPosts();
+  const allPosts = await getPostPreviews();
 
   const totalPosts = allPosts.length;
   const totalPages = Math.ceil(totalPosts / postsPerPage);

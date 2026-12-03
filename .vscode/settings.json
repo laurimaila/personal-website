@@ -18,5 +18,7 @@
     "titleBar.inactiveBackground": "#02303e99",
     "titleBar.inactiveForeground": "#e7e7e799"
   },
-  "peacock.remoteColor": "#02303e"
+  "peacock.remoteColor": "#02303e",
+  "prettier.configPath": "config/.prettierrc",
+  "prettier.ignorePath": "config/.prettierignore"
 }

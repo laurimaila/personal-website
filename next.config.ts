@@ -1,7 +1,10 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  reactStrictMode: true,
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
   output: 'standalone',
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'cms.laurimaila.com' }],
+  },
   async redirects() {
     return [
       {

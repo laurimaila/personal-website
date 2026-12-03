@@ -1,12 +1,12 @@
 import { BlogPostsPreview } from '@/components/BlogPostPreview';
 import { BlogPostsPagination } from '@/components/BlogPostsPagination';
-import { getPosts } from '@/lib/directus';
+import { getPostPreviews } from '@/lib/directus';
 import { notFound } from 'next/navigation';
 
 export const revalidate = 120;
 
 export async function generateStaticParams() {
-  const allPosts = await getPosts();
+  const allPosts = await getPostPreviews();
   const postsPerPage = 4;
   const totalPages = Math.ceil(allPosts.length / postsPerPage);
 
@@ -20,7 +20,7 @@ const Page = async (props: { params: Promise<{ page: string }> }) => {
   const page = parseInt(params.page);
 
   const postsPerPage = 4;
-  const allPosts = await getPosts();
+  const allPosts = await getPostPreviews();
 
   // Pagination
   const totalPosts = allPosts.length;
@@ -47,7 +47,7 @@ const Page = async (props: { params: Promise<{ page: string }> }) => {
   return (
     <div className="container mx-auto mb-10 px-5">
       <BlogPostsPreview posts={currentPosts} />
-      <BlogPostsPagination pagination={pagination} basePath="/?page=" />
+      <BlogPostsPagination pagination={pagination} basePath="/page/" />
     </div>
   );
 };

@@ -6,11 +6,11 @@ on:
 jobs:
   run:
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     env:
       NEXT_PUBLIC_BACKEND_URL: http://localhost:3000
       NEXT_PUBLIC_BASE_URL: http://localhost:3001
-      NEXT_PUBLIC_DIRECTUS_URL: https://cms2.laurimaila.com
+      NEXT_PUBLIC_DIRECTUS_URL: https://cms.laurimaila.com
       NEXT_PUBLIC_APP_VERSION: test-e2e
     steps:
       - uses: actions/checkout@v5

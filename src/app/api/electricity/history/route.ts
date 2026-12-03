@@ -10,9 +10,7 @@ export async function GET(request: NextRequest) {
   const from = searchParams.get('from');
   const to = searchParams.get('to');
   const granularity = (searchParams.get('granularity') || 'hourly') as
-    | 'hourly'
-    | 'daily'
-    | 'monthly';
+    'hourly' | 'daily' | 'monthly';
 
   if (!from || !to) {
     return NextResponse.json({ error: 'Missing from or to parameter' }, { status: 400 });

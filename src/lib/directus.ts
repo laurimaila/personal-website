@@ -1,14 +1,17 @@
-import { createDirectus, rest, readItems, readItem } from '@directus/sdk';
+import { createDirectus, rest, readItems } from '@directus/sdk';
 
-export interface BlogPost {
+export interface BlogPostSummary {
   readonly id: number;
   slug: string;
   title: string;
   banner?: string;
-  content: string;
   date_created: string;
   date_updated?: string;
   author: string;
+}
+
+export interface BlogPost extends BlogPostSummary {
+  content: string;
 }
 
 interface Schema {
@@ -19,19 +22,14 @@ const directus = createDirectus<Schema>(process.env.NEXT_PUBLIC_DIRECTUS_URL as 
   rest(),
 );
 
-// Fetch all blog posts, newest first
-export const getPosts = async (): Promise<BlogPost[]> => {
+export const getPostPreviews = async (): Promise<BlogPostSummary[]> => {
   const res = await directus.request(
     readItems('blog_posts', {
       sort: ['-date_created'],
+      fields: ['id', 'slug', 'title', 'banner', 'date_created', 'date_updated', 'author'],
     }),
   );
-  return res;
-};
-
-export const getPostById = async (id: string): Promise<BlogPost> => {
-  const res = await directus.request(readItem('blog_posts', id));
-  return res;
+  return res as BlogPostSummary[];
 };
 
 export const getPostBySlug = async (slug: string): Promise<BlogPost> => {

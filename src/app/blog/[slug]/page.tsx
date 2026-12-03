@@ -1,7 +1,7 @@
 import { BlogPostContent } from '@/components/BlogPostContent';
 import { BlogPostNavigation } from '@/components/BlogPostNavigation';
 import { notFound } from 'next/navigation';
-import { getPosts, getPostBySlug } from '@/lib/directus';
+import { getPostPreviews, getPostBySlug } from '@/lib/directus';
 import type { BlogPosting, WithContext } from 'schema-dts';
 
 export const dynamicParams = true;
@@ -9,7 +9,7 @@ export const revalidate = 120; // Revalidate every 2 minutes
 
 // Generate static pages for specified slugs
 export async function generateStaticParams() {
-  const posts = await getPosts();
+  const posts = await getPostPreviews();
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -60,7 +60,7 @@ const Page = async (props: { params: Promise<{ slug: string }> }) => {
     return notFound();
   }
 
-  const allPosts = await getPosts();
+  const allPosts = await getPostPreviews();
   const { prevPost, nextPost } = getAdjacentPosts(allPosts, params.slug);
 
   const { title, date_created, date_updated, author } = post;

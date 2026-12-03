@@ -1,10 +1,10 @@
 import { config } from '@/config';
 import type { MetadataRoute } from 'next';
-import { getPosts } from '@/lib/directus';
+import { getPostPreviews } from '@/lib/directus';
 import urlJoin from 'url-join';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getPosts();
+  const posts = await getPostPreviews();
   return [
     {
       url: urlJoin(config.baseUrl, 'blog'),

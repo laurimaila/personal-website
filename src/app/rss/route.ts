@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { config } from '@/config';
-import { getPosts } from '@/lib/directus';
+import { getPostPreviews } from '@/lib/directus';
 import { NextResponse } from 'next/server';
 import RSS from 'rss';
 import urlJoin from 'url-join';
@@ -9,7 +9,7 @@ import urlJoin from 'url-join';
 const baseUrl = config.baseUrl;
 
 export async function GET() {
-  const allPosts = await getPosts();
+  const allPosts = await getPostPreviews();
 
   const feed = new RSS({
     title: config.blog.name,
