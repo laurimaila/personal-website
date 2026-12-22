@@ -1,0 +1,21 @@
+# For testing the Next.js image build locally
+services:
+  next:
+    build:
+      context: .
+      args:
+        - NEXT_PUBLIC_DIRECTUS_URL
+        - NEXT_PUBLIC_BASE_URL
+        - NEXT_PUBLIC_BACKEND_URL
+        - NEXT_PUBLIC_MAP_API_URL
+    ports:
+      - "3001:3000"
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    networks:
+      - dev-website
+
+networks:
+  dev-website:
+    external: true

@@ -1,0 +1,67 @@
+name: Release image
+run-name: Release image - ${{ github.ref_name }}
+
+# Adds the version tag to the image already built from this commit
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  packages: read
+
+# Shared with build-image.yaml
+concurrency:
+  group: image-${{ github.sha }}
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.find.outputs.digest }}
+
+    steps:
+      - name: Log in to ghcr.io
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Find the image built from this commit
+        id: find
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}
+        run: |
+          if ! digest=$(docker buildx imagetools inspect "$IMAGE:${GITHUB_SHA::7}" --format '{{.Manifest.Digest}}'); then
+            echo "::error::No image for ${GITHUB_SHA::7}. Push the commit to main, wait for Build image to finish, then re-run this."
+            exit 1
+          fi
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
+  scan:
+    needs: find
+    uses: ./.github/workflows/scan-image.yaml
+    with:
+      digest: ${{ needs.find.outputs.digest }}
+
+  release:
+    needs: [find, scan]
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+
+    steps:
+      - name: Log in to ghcr.io
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Add the version tag
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}
+          DIGEST: ${{ needs.find.outputs.digest }}
+        run: |
+          docker buildx imagetools create --prefer-index=false \
+            -t "$IMAGE:${GITHUB_REF_NAME#v}" "$IMAGE@$DIGEST"

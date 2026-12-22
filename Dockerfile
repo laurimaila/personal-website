@@ -1,8 +1,8 @@
-# Node slim seems to work best with Next build
-FROM --platform=$BUILDPLATFORM node:24-alpine AS base
+FROM --platform=$BUILDPLATFORM node:26-slim AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+
+RUN npm install -g pnpm@11
 WORKDIR /app
 
 # Separate build layer for caching
@@ -12,18 +12,28 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 COPY . .
 
-ARG NEXT_PUBLIC_BASE_URL=__PLACEHOLDER_BASE_URL__
-ARG NEXT_PUBLIC_DIRECTUS_URL=https://cms.laurimaila.com
-ARG NEXT_PUBLIC_BACKEND_URL=__PLACEHOLDER_BACKEND_URL__
+ARG NEXT_PUBLIC_BASE_URL
+ARG NEXT_PUBLIC_BACKEND_URL
+ARG NEXT_PUBLIC_DIRECTUS_URL
+ARG NEXT_PUBLIC_MAP_API_URL
+
 ARG NEXT_PUBLIC_APP_VERSION
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN pnpm run build
+# Fail if missing required public URLs
+RUN : "${NEXT_PUBLIC_BASE_URL:?build arg is required}" && \
+    : "${NEXT_PUBLIC_BACKEND_URL:?build arg is required}" && \
+    : "${NEXT_PUBLIC_DIRECTUS_URL:?build arg is required}" && \
+    pnpm run build
 
-RUN cp -r public .next/standalone/ && \
-    cp -r .next/static .next/standalone/.next/
+RUN mkdir /out && \
+    mv .next/standalone /out/app && \
+    mv /out/app/.next /out/next && \
+    cp -r public /out/app/ && \
+    cp -r .next/static /out/next/
 
-FROM node:24-alpine AS runtime
+# Distroless Node 26 for runtime
+FROM gcr.io/distroless/nodejs26-debian13:nonroot AS runtime
 
 ENV TZ=Europe/Helsinki
 ENV NODE_ENV=production
@@ -31,18 +41,11 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nextjs
-
 WORKDIR /app
 
-# Set correct permissions to fix prerender cache
-RUN mkdir .next && chown nextjs:nodejs .next
+COPY --from=build /out/app ./
+COPY --from=build --chown=1001:1001 /out/next ./.next
 
-COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static
-COPY --chmod=755 entrypoint.sh ./
+USER 1001:1001
 
-USER nextjs
-
-CMD ["/app/entrypoint.sh"]
+CMD ["server.js"]
