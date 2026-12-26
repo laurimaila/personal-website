@@ -1,7 +1,10 @@
 import { BlogPostContent } from '@/components/BlogPostContent';
 import { BlogPostNavigation } from '@/components/BlogPostNavigation';
+import { config } from '@/config';
 import { notFound } from 'next/navigation';
 import { getPostPreviews, getPostBySlug } from '@/lib/directus';
+import { getExcerpt } from '@/lib/excerpt';
+import type { Metadata } from 'next';
 import type { BlogPosting, WithContext } from 'schema-dts';
 
 export const dynamicParams = true;
@@ -15,7 +18,9 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata(props: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const params = await props.params;
   const res = await getPostBySlug(params.slug);
   if (!res) {
@@ -24,14 +29,27 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     };
   }
 
-  const { title, content } = res;
+  const { title, content, banner } = res;
+  // Use site description if post is empty
+  const description = getExcerpt(content) || config.blog.metadata.description;
 
   return {
     title,
-    content,
+    description,
     openGraph: {
       title,
-      content,
+      description,
+      // JPEG for compatibility
+      images: banner
+        ? [
+            {
+              url: `${process.env.NEXT_PUBLIC_DIRECTUS_URL}/assets/${banner}?width=1200&height=630&fit=cover&format=jpg`,
+              width: 1200,
+              height: 630,
+              alt: title,
+            },
+          ]
+        : [],
     },
   };
 }

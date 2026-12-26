@@ -40,9 +40,9 @@ const ChatPage = () => {
         const errorMessage = err instanceof Error ? err.message : 'Failed to load chat history';
         setError(errorMessage);
         console.error('Error fetching chat history:', err);
-      } finally {
-        setIsLoading(false);
       }
+      // Used to be finally block before adding React Compiler
+      setIsLoading(false);
     };
 
     fetchChatHistory();
@@ -97,9 +97,8 @@ const ChatPage = () => {
         await updateColor(color);
       } catch (err) {
         console.error('Failed to update color:', err);
-      } finally {
-        setPreviewColor(undefined);
       }
+      setPreviewColor(undefined);
     }, 600);
   };
 
