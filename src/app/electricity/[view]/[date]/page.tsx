@@ -14,7 +14,7 @@ import {
   isValid,
 } from 'date-fns';
 import { ElectricityPrice } from '../../ElectricityPrice';
-import { ViewType, PricePoint } from '../../types';
+import type { ViewType, PricePoint } from '../../types';
 import { notFound } from 'next/navigation';
 
 export const revalidate = 600;
@@ -74,7 +74,6 @@ export default async function ElectricityViewPage({ params }: Props) {
     notFound();
   }
 
-  const now = new Date();
   let chartData: PricePoint[] = [];
 
   if (view === 'Day') {

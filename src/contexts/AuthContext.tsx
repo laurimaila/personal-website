@@ -1,5 +1,6 @@
 'use client';
-import { createContext, startTransition, useContext, useEffect, useState, ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { createContext, startTransition, useContext, useEffect, useState } from 'react';
 import { authApi } from '@/lib/api/authApi';
 import type { User } from '@/lib/api/authApi';
 
@@ -78,7 +79,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    checkAuth();
+    void checkAuth();
   }, []);
 
   return (

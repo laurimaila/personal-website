@@ -36,7 +36,6 @@ export const handleReaction = async (messageId: number, emoji: string, alreadyRe
     }
   } catch (err) {
     console.error('Failed to update reaction:', err);
-    throw err;
   }
 };
 

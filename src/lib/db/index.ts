@@ -26,4 +26,4 @@ const connectionString = buildConnectionString();
 
 // Disable prefetch as it is not supported for "transaction" pool mode
 export const client = connectionString ? postgres(connectionString, { prepare: false }) : undefined;
-export const db = client ? drizzle(client as any, { schema }) : undefined;
+export const db = client ? drizzle(client, { schema }) : undefined;

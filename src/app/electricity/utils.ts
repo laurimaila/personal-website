@@ -12,8 +12,8 @@ import {
   setSeconds,
   setMilliseconds,
 } from 'date-fns';
-import { enGB, fi } from 'date-fns/locale';
-import { PricePoint, ViewType } from './types';
+import { enGB } from 'date-fns/locale';
+import type { PricePoint, ViewType } from './types';
 
 export function getFormattedData(
   data: PricePoint[],

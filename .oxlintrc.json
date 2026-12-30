@@ -1,10 +1,25 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "nextjs", "jsx-a11y", "import"],
+  "plugins": ["react", "nextjs", "jsx-a11y", "import", "typescript"],
+  "options": {
+    "typeAware": true,
+    "denyWarnings": true
+  },
   "categories": {
     "correctness": "off"
   },
   "rules": {
+    "eslint/eqeqeq": "error",
+    "eslint/no-unused-vars": [
+      "error",
+      {
+        "ignoreRestSiblings": true
+      }
+    ],
+    "typescript/no-explicit-any": "warn",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-deprecated": "warn",
     "nextjs/google-font-display": "warn",
     "nextjs/google-font-preconnect": "warn",
     "nextjs/inline-script-id": "error",

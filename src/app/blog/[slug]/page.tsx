@@ -3,6 +3,7 @@ import { BlogPostNavigation } from '@/components/BlogPostNavigation';
 import { config } from '@/config';
 import { notFound } from 'next/navigation';
 import { getPostPreviews, getPostBySlug } from '@/lib/directus';
+import type { BlogPostSummary } from '@/lib/directus';
 import { getExcerpt } from '@/lib/excerpt';
 import type { Metadata } from 'next';
 import type { BlogPosting, WithContext } from 'schema-dts';
@@ -54,7 +55,7 @@ export async function generateMetadata(props: {
   };
 }
 
-function getAdjacentPosts(posts: any[], currentSlug: string) {
+function getAdjacentPosts(posts: BlogPostSummary[], currentSlug: string) {
   const currentIndex = posts.findIndex((post) => post.slug === currentSlug);
 
   if (currentIndex === -1) {

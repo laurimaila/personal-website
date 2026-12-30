@@ -69,7 +69,7 @@ function LorenzTrajectory({ sigma = 10, rho = 28, beta = 2.6667 }: LorenzParams)
   });
 
   return (
-    <line ref={lineRef as any}>
+    <line ref={lineRef as unknown as React.Ref<SVGLineElement>}>
       <bufferGeometry ref={geometryRef}>
         <bufferAttribute
           attach="attributes-position"
@@ -100,7 +100,7 @@ function CameraLogger() {
 
   return (
     <Html fullscreen style={{ pointerEvents: 'none' }}>
-      <div ref={ref} className="text-muted-foreground absolute bottom-4 left-4 font-mono text-xs" />
+      <div ref={ref} className="absolute bottom-4 left-4 font-mono text-xs text-muted-foreground" />
     </Html>
   );
 }

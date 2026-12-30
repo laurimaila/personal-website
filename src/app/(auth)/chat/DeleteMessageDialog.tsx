@@ -55,7 +55,7 @@ export const DeleteMessageDialog = ({ messageId, onDelete, onClose }: DeleteMess
       }}
       // Styling similar to shadcn sheet component
       className={cn(
-        'bg-background text-foreground m-auto w-[calc(100%-2rem)] max-w-sm rounded-lg border p-6 shadow-lg',
+        'm-auto w-[calc(100%-2rem)] max-w-sm rounded-lg border bg-background p-6 text-foreground shadow-lg',
         'scale-95 opacity-0 transition-[opacity,scale,overlay,display] transition-discrete duration-200 ease-out',
         'open:scale-100 open:opacity-100 starting:open:scale-95 starting:open:opacity-0',
         'backdrop:bg-black/50 backdrop:opacity-0 backdrop:backdrop-blur-xs backdrop:transition-[opacity,overlay,display] backdrop:transition-discrete backdrop:duration-200',
@@ -69,7 +69,7 @@ export const DeleteMessageDialog = ({ messageId, onDelete, onClose }: DeleteMess
           <h2 id="delete-message-title" className="text-lg font-semibold">
             Delete message?
           </h2>
-          <p id="delete-message-description" className="text-muted-foreground mt-1 text-sm">
+          <p id="delete-message-description" className="mt-1 text-sm text-muted-foreground">
             This can&apos;t be undone.
           </p>
         </div>

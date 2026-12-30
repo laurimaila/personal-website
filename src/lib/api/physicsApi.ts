@@ -54,8 +54,8 @@ export async function fetchLorenzStream(
         }
       }
     }
-  } catch (error: any) {
-    if (error.name === 'AbortError') return;
+  } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') return;
     throw error;
   } finally {
     reader.releaseLock();

@@ -3,7 +3,7 @@ import { hourlyPricesView, dailyPricesView, monthlyPricesView } from '@/lib/db/s
 import { addDays, startOfDay, startOfMonth, addMonths } from 'date-fns';
 import { toZonedTime, fromZonedTime } from 'date-fns-tz';
 import { and, gte, lt, asc } from 'drizzle-orm';
-import { PricePoint } from './types';
+import type { PricePoint } from './types';
 
 const TZ = 'Europe/Helsinki';
 

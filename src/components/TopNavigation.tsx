@@ -54,7 +54,7 @@ export const TopNavigation: FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  'hover:text-primary-foreground/60 rounded-md py-2',
+                  'rounded-md py-2 hover:text-primary-foreground/60',
                   isActive(item) ? 'bg-accent text-accent-foreground' : '',
                 )}>
                 {item.icon ? item.icon : item.name}
@@ -63,7 +63,7 @@ export const TopNavigation: FC = () => {
               <Link
                 href={item.href}
                 className={cn(
-                  'hover:text-primary-foreground/60 rounded-md px-3 py-2',
+                  'rounded-md px-3 py-2 hover:text-primary-foreground/60',
                   isActive(item) ? 'bg-accent text-accent-foreground' : '',
                 )}>
                 {item.icon ? item.icon : item.name}
@@ -89,7 +89,7 @@ export const TopNavigation: FC = () => {
         // The inner div covers the whole dialog, so only backdrop clicks target the dialog itself
         onClick={(e) => e.target === e.currentTarget && closeMenu()}
         className={cn(
-          'bg-background text-foreground fixed inset-y-0 right-0 left-auto h-full max-h-none w-3/4 max-w-none border-l text-sm shadow-lg sm:max-w-sm',
+          'fixed inset-y-0 right-0 left-auto h-full max-h-none w-3/4 max-w-none border-l bg-background text-sm text-foreground shadow-lg sm:max-w-sm',
           // Slide and fade, "discrete" keeps the dialog visible until the exit transition ends
           'translate-x-10 opacity-0 transition-[opacity,translate,overlay,display] transition-discrete duration-200 ease-in-out',
           'open:translate-x-0 open:opacity-100 starting:open:translate-x-10 starting:open:opacity-0',

@@ -27,28 +27,28 @@ export const MessageReactions = ({
         onClick={() => handleReaction(messageId, emoji, userReacted)}
         className={`rounded-full border px-2 py-0.5 text-xs transition-colors ${
           userReacted
-            ? 'bg-primary/20 border-primary'
-            : 'bg-secondary border-border hover:bg-secondary/80'
+            ? 'border-primary bg-primary/20'
+            : 'border-border bg-secondary hover:bg-secondary/80'
         }`}>
         {emoji} {count}
       </button>
     ))}
     <button
       onClick={() => onPickerChange(!pickerOpen)}
-      className="hover:text-foreground rounded-full border px-2 py-0.5 text-xs font-bold">
+      className="rounded-full border px-2 py-0.5 text-xs font-bold hover:text-foreground">
       +
     </button>
     {pickerOpen && (
       <div
-        className={`bg-popover border-border absolute bottom-full mb-1 flex gap-1 rounded-lg border p-1 shadow-md ${align === 'right' ? 'right-0' : 'left-0'}`}>
+        className={`absolute bottom-full mb-1 flex gap-1 rounded-lg border border-border bg-popover p-1 shadow-md ${align === 'right' ? 'right-0' : 'left-0'}`}>
         {REACTION_EMOJIS.map((emoji) => (
           <button
             key={emoji}
             onClick={() => {
-              handleReaction(messageId, emoji, false);
+              void handleReaction(messageId, emoji, false);
               onPickerChange(false);
             }}
-            className="hover:bg-accent rounded p-1 text-sm">
+            className="rounded p-1 text-sm hover:bg-accent">
             {emoji}
           </button>
         ))}

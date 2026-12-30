@@ -21,7 +21,7 @@ export const AuthForm = ({ onSuccess }: AuthFormProps) => {
 
   const { login, register } = useAuth();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
@@ -98,12 +98,12 @@ export const AuthForm = ({ onSuccess }: AuthFormProps) => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-muted-foreground hover:text-foreground absolute inset-y-0 right-0 flex items-center pr-3">
+                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground">
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
 
-              {error && <div className="text-destructive text-sm">{error}</div>}
+              {error && <div className="text-sm text-destructive">{error}</div>}
 
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? 'Loading...' : isLogin ? 'Login' : 'Register'}
@@ -130,7 +130,7 @@ export const AuthForm = ({ onSuccess }: AuthFormProps) => {
                   setIsLogin(!isLogin);
                   setError(null);
                 }}
-                className="text-primary text-sm underline">
+                className="text-sm text-primary underline">
                 {isLogin ? "Don't have an account? Register" : 'Already have an account? Login'}
               </button>
             </div>

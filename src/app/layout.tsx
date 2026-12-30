@@ -38,7 +38,7 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          'bg-background m-auto min-h-screen max-w-6xl font-sans antialiased',
+          'm-auto min-h-screen max-w-6xl bg-background font-sans antialiased',
           fontSans.variable,
         )}>
         <ThemeProvider

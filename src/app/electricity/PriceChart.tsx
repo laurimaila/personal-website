@@ -18,7 +18,7 @@ import {
   type BarRectangleItem,
   type BarShapeProps,
 } from 'recharts';
-import { ViewType, FormattedPoint } from './types';
+import type { ViewType, FormattedPoint } from './types';
 
 interface PriceChartDisplayProps {
   formattedData: FormattedPoint[];

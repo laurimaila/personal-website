@@ -55,7 +55,7 @@ const ChatPage = () => {
       setIsLoading(false);
     };
 
-    fetchChatHistory();
+    void fetchChatHistory();
   }, [user]);
 
   // Scroll to bottom on login and new messages
@@ -119,7 +119,7 @@ const ChatPage = () => {
   if (authLoading) {
     return (
       <div className="flex h-screen items-center justify-center">
-        <div className="border-primary h-8 w-8 animate-spin rounded-full border-b-2"></div>
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-primary"></div>
       </div>
     );
   }
@@ -171,7 +171,7 @@ const ChatPage = () => {
                 <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-white"></div>
               </div>
             ) : error ? (
-              <div className="text-destructive py-4 text-center">
+              <div className="py-4 text-center text-destructive">
                 {error}
                 <button onClick={() => window.location.reload()} className="ml-2 underline">
                   Retry
@@ -182,7 +182,7 @@ const ChatPage = () => {
                 {messages.map((message) => (
                   <div key={message.id} className="flex flex-col">
                     <Card
-                      className={`bg-secondary text-secondary-foreground max-w-[95%] p-3 wrap-break-word md:max-w-[80%] ${isOwnMessage(message, user) ? 'ml-auto' : ''}`}>
+                      className={`max-w-[95%] bg-secondary p-3 wrap-break-word text-secondary-foreground md:max-w-[80%] ${isOwnMessage(message, user) ? 'ml-auto' : ''}`}>
                       <div className="flex items-start justify-between gap-2">
                         <span
                           className="max-w-[60%] text-sm font-semibold break-all"
@@ -200,7 +200,7 @@ const ChatPage = () => {
                           {(isOwnMessage(message, user) || user.isAdmin) && (
                             <button
                               onClick={() => setMessageToDelete(message.id)}
-                              className="text-muted-foreground hover:text-foreground ml-1 opacity-60 hover:opacity-100"
+                              className="ml-1 text-muted-foreground opacity-60 hover:text-foreground hover:opacity-100"
                               title="Delete message">
                               <Trash2 className="h-3 w-3" />
                             </button>
@@ -237,7 +237,7 @@ const ChatPage = () => {
                   }
                 }}
                 placeholder="Type a message..."
-                className="focus:ring-ring flex-1 rounded-lg border p-3 focus:ring-2 focus:outline-hidden"
+                className="flex-1 rounded-lg border p-3 focus:ring-2 focus:ring-ring focus:outline-hidden"
                 disabled={!connected}
               />
               <Button

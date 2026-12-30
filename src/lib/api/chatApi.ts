@@ -151,7 +151,7 @@ export const chatApi = {
     try {
       const response = await apiFetch('/health');
       return response.ok;
-    } catch (error) {
+    } catch {
       return false;
     }
   },

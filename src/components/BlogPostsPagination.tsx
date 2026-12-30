@@ -24,7 +24,7 @@ export const BlogPostsPagination = ({
   };
 }) => {
   const getPageUrl = (pageNumber: number) => {
-    if (pageNumber == 1) {
+    if (pageNumber === 1) {
       return '/';
     }
     return `${basePath}${pageNumber}`;

@@ -1,6 +1,6 @@
 import { config } from '@/config';
 import Link from 'next/link';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { TopNavigation } from '@/components/TopNavigation';
 
 const Header: FC = () => {

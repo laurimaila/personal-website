@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import { Card, CardContent } from '@/components/ui/card';
 import { getFormattedData, getNowTimestamp } from './utils';
 import { ChartHeader } from './ChartHeader';
-import { PricePoint, ViewType, FormattedPoint } from './types';
+import type { PricePoint, ViewType, FormattedPoint } from './types';
 import { DATE_HARD_LIMIT } from './constants';
 import { startOfDay, startOfMonth, startOfYear, addDays } from 'date-fns';
 

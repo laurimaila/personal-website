@@ -4,7 +4,7 @@ import React, { useMemo } from 'react';
 import Link from 'next/link';
 import { CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ViewType, FormattedPoint } from './types';
+import type { ViewType, FormattedPoint } from './types';
 import { DATE_HARD_LIMIT } from './constants';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import {
@@ -127,10 +127,10 @@ const PriceDisplay = React.memo(function PriceDisplay({ displayPoint }: PriceDis
   return (
     <div className="flex min-h-12 flex-col justify-center">
       <CardTitle className="flex items-baseline gap-2 leading-none">
-        <span className="text-primary text-2xl font-black tabular-nums">
+        <span className="text-2xl font-black text-primary tabular-nums">
           {hasPrice ? displayPoint.displayPrice?.toFixed(2) : '—'}
           {hasPrice && (
-            <span className="text-muted-foreground ml-1 text-sm font-normal">{unit}</span>
+            <span className="ml-1 text-sm font-normal text-muted-foreground">{unit}</span>
           )}
         </span>
       </CardTitle>

@@ -51,7 +51,7 @@ export default function PhysicsPage() {
                 id="sigma"
                 value={inputs.sigma}
                 onChange={(e) => setInputs({ ...inputs, sigma: e.target.value })}
-                className="border-border w-24"
+                className="w-24 border-border"
               />
             </div>
             <div className="flex flex-col items-center space-y-2">
@@ -60,7 +60,7 @@ export default function PhysicsPage() {
                 id="rho"
                 value={inputs.rho}
                 onChange={(e) => setInputs({ ...inputs, rho: e.target.value })}
-                className="border-border w-24"
+                className="w-24 border-border"
               />
             </div>
             <div className="flex flex-col items-center space-y-2">
@@ -69,7 +69,7 @@ export default function PhysicsPage() {
                 id="beta"
                 value={inputs.beta}
                 onChange={(e) => setInputs({ ...inputs, beta: e.target.value })}
-                className="border-border w-24"
+                className="w-24 border-border"
               />
             </div>
             <Button onClick={handleUpdate} className="mx-auto w-24">

@@ -16,7 +16,7 @@ const DevBlogPage = async (props: { params: Promise<{ slug: string }> }) => {
   let rawContent;
   try {
     rawContent = await fs.readFile(process.cwd() + `/src/content/posts/${params.slug}.mdx`, 'utf8');
-  } catch (e) {
+  } catch {
     return notFound();
   }
 

@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 import { formatDate } from 'date-fns';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FC } from 'react';
+import type { FC } from 'react';
 import type { BlogPostSummary } from '@/lib/directus';
 
 export const BlogPostPreview = ({ post }: { post: BlogPostSummary }) => {
@@ -12,7 +12,7 @@ export const BlogPostPreview = ({ post }: { post: BlogPostSummary }) => {
         {post.banner ? (
           <Image
             unoptimized
-            priority={true}
+            preload
             fill
             alt={post.title}
             className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -26,14 +26,14 @@ export const BlogPostPreview = ({ post }: { post: BlogPostSummary }) => {
       </Link>
       <div className="mt-4 grid grid-cols-1 gap-3 md:col-span-2">
         <Link href={`/blog/${post.slug}`}>
-          <h2 className="text-foreground font-sans text-xl font-semibold tracking-tighter md:text-2xl">
+          <h2 className="font-sans text-xl font-semibold tracking-tighter text-foreground md:text-2xl">
             {post.title}
           </h2>
         </Link>
-        <div className="prose text-muted-foreground lg:prose-lg tracking-tighter">
+        <div className="prose tracking-tighter text-muted-foreground lg:prose-lg">
           {formatDate(post.date_created, 'd MMMM yyyy')}
         </div>
-        <div className="prose text-muted-foreground lg:prose-lg line-clamp-4 leading-relaxed md:text-lg">
+        <div className="prose line-clamp-4 leading-relaxed text-muted-foreground md:text-lg lg:prose-lg">
           {post.author}
         </div>
       </div>
