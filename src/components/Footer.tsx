@@ -2,7 +2,7 @@ import { Rss } from 'lucide-react';
 import Link from 'next/link';
 import { FC } from 'react';
 import { DarkModeToggle } from './DarkModeToggle';
-import { Button } from './ui/button';
+import { buttonVariants } from './ui/button-variants';
 
 const Footer: FC = () => {
   return (
@@ -17,13 +17,13 @@ const Footer: FC = () => {
           )}
         </div>
         <div>
-          <Button
-            variant="ghost"
-            size="icon"
-            nativeButton={false}
-            render={<Link href="/rss" prefetch={false} aria-label="RSS feed"></Link>}>
+          <Link
+            href="/rss"
+            prefetch={false}
+            aria-label="RSS feed"
+            className={buttonVariants({ variant: 'ghost', size: 'icon' })}>
             <Rss className="h-6 w-6" aria-hidden="true" />
-          </Button>
+          </Link>
           <DarkModeToggle />
         </div>
       </div>

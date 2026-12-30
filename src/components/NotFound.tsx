@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button-variants';
 import { Undo } from 'lucide-react';
 import Link from 'next/link';
 
@@ -7,9 +7,9 @@ export const NotFound = () => {
     <div className="flex h-96 flex-col items-center justify-center">
       <h1 className="text-5xl font-bold">404</h1>
       <p className="mt-2 text-2xl">Page not found</p>
-      <Button nativeButton={false} render={<Link href="/" />} className="mt-4">
+      <Link href="/" className={buttonVariants({ className: 'mt-4' })}>
         <Undo className="mr-2 h-4 w-4" /> Back to homepage
-      </Button>
+      </Link>
     </div>
   );
 };

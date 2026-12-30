@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, startTransition, useContext, useEffect, useState, ReactNode } from 'react';
 import { authApi } from '@/lib/api/authApi';
 import type { User } from '@/lib/api/authApi';
 
@@ -42,7 +42,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const login = async (username: string, password: string): Promise<boolean> => {
     try {
       const userData = await authApi.login({ username, password });
-      setUser(userData);
+      startTransition(() => setUser(userData));
       return true;
     } catch (error) {
       console.error('AuthContext Login error:', error);
@@ -72,7 +72,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     } catch (error) {
       console.error('Logout failed:', error);
     } finally {
-      setUser(null);
+      startTransition(() => setUser(null));
     }
   };
 

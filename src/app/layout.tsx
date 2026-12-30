@@ -29,7 +29,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className="scrollbar-gutter-stable has-[dialog:modal]:overflow-hidden"
+      suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/site.webmanifest" />
       </head>
