@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": true,
+  "bracketSpacing": true,
+  "bracketSameLine": true,
+  "printWidth": 100,
+  "endOfLine": "lf",
+  "singleQuote": true,
+  "trailingComma": "all",
+  "tabWidth": 2,
+  "sortTailwindcss": {},
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    ".github",
+    ".next",
+    "next-env.d.ts",
+    "out",
+    "build",
+    "dist",
+    "node_modules",
+    "pnpm-lock.yaml",
+    "compose*",
+    "coverage",
+    "test-results",
+    "playwright-report",
+    ".env*"
+  ]
+}
