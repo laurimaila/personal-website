@@ -1,7 +1,7 @@
 # Personal website
 
 A Next.js app for my blog and personal website. Uses Incremental Static Regeneration to reduce page load times.
-Styled with [shadcn](https://ui.shadcn.com/) and Tailwind CSS, deployed to a k8s cluster running on three Oracle Cloud VPS.
+Styled with [shadcn](https://ui.shadcn.com/) and Tailwind CSS, deployed to a single node k3s cluster.
 
 ## Local development
 
